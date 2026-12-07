@@ -7,7 +7,7 @@ Press **Roll** (or Space) and a split-flap slot settles on one concept, with whe
 - 376 topics across 15 categories: distributed systems, databases and storage, caching and CDNs, messaging and streaming, API and service design, networking and the edge, frontend architecture, infrastructure and platform, reliability and observability, performance and capacity, scalability patterns, security architecture, data platforms, "Design X" classics, and real systems and papers.
 - One self-contained `index.html`: no build step, no framework, no backend. Only Google Fonts (Instrument Serif, Instrument Sans and Silkscreen) loads from the network.
 - Progress lives in `localStorage` under `sysroll-v1`, so it never collides with sweroll.
-- Dithered look: a low-resolution 8x8 Bayer canvas behind the page drifts slowly (about 15 fps, paused in background tabs, static under reduced motion), with dithered slot fades, pixel-stepped buttons and Silkscreen for the small labels.
+- Dithered look: a low-resolution 8x8 Bayer field fills the page and thins out radially toward the centre. It drifts slowly (about 15 fps, paused in background tabs, static under reduced motion) and a desktop pointer gently clears it like a lamp. The topic fades in and out of its window through a dithered mask; buttons are pixel-stepped, with a checkerboard drop shadow under Roll; small labels use Silkscreen.
 - Light and dark follow the system setting, dither colours included.
 
 ## Run
