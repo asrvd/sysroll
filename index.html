@@ -7,50 +7,63 @@
 <meta name="description" content="Roll one system design or architecture topic a day: where to start, and a question to answer by tonight.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet, one ritual a day, sibling of sweroll
    IDEA a split-flap slot that spins and settles on one system design topic
-   PICTURE the topic itself, set huge in Instrument Serif inside a window
-   COLOUR white or near-black ground, ink, one cobalt accent on the roll button
-   TYPE Instrument Serif display + Instrument Sans text
+   PICTURE the topic itself, set huge in Instrument Serif, over a drifting 1-bit dither field
+   COLOUR white or near-black ground, cool grey dots, one cobalt accent on the roll button
+   TYPE Instrument Serif display, Instrument Sans text, Silkscreen for the small labels
    LAYOUT one centred column filling the screen, no scroll */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#121212,#f1f0ee);--mute:light-dark(#6d6d72,#9a9aa0);--rule:light-dark(#e6e6e8,#26262a);--acc:light-dark(#2147d6,#4a6fff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d10);--ink:light-dark(#121212,#f1f0ee);--mute:light-dark(#686a73,#9a9ba3);--rule:light-dark(#cfd2da,#33363f);--dot:light-dark(#dde0ea,#1e2130);--acc:light-dark(#2147d6,#4a6fff);
+--steps:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),0 8px,4px 8px,4px 4px,8px 4px);
+--steps-in:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 6px),0 calc(100% - 6px),0 6px,2px 6px,2px 2px,6px 2px)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden;display:flex}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:max(20px,env(safe-area-inset-top)) max(20px,5vw) max(20px,env(safe-area-inset-bottom));text-align:center;max-width:960px;margin:0 auto}
-.cat{font-size:15px;font-weight:500;color:var(--mute);min-height:1.5em;transition:opacity .2s}
-.slot{width:100%;height:clamp(150px,30vh,280px);position:relative;overflow:hidden;border-block:1px solid var(--rule);display:flex;align-items:center;justify-content:center}
-.slot::before,.slot::after{content:"";position:absolute;left:0;right:0;height:28%;z-index:1;pointer-events:none}
-.slot::before{top:0;background:linear-gradient(var(--bg),transparent)}
-.slot::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+::selection{background:var(--acc);color:#fff}
+#field{position:fixed;inset:0;z-index:0;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;color:var(--dot)}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:max(20px,env(safe-area-inset-top)) max(20px,5vw) max(20px,env(safe-area-inset-bottom));text-align:center;max-width:960px;margin:0 auto}
+.px{font-family:"Silkscreen","Instrument Sans",monospace;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+.cat{font-size:13px;color:var(--mute);min-height:1.5em;transition:opacity .2s steps(3)}
+.slot{width:100%;height:clamp(150px,30vh,280px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:
+ repeating-linear-gradient(90deg,var(--rule) 0 2px,transparent 2px 4px) top/100% 2px no-repeat,
+ repeating-linear-gradient(90deg,var(--rule) 0 2px,transparent 2px 4px) bottom/100% 2px no-repeat}
+.slot::before,.slot::after{content:"";position:absolute;left:0;right:0;height:42px;z-index:1;pointer-events:none;background:var(--bg);-webkit-mask:var(--fade) repeat-x 0 0/24px 42px;mask:var(--fade) repeat-x 0 0/24px 42px}
+.slot::before{top:2px}
+.slot::after{bottom:2px;transform:scaleY(-1)}
 .word{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:var(--fs,clamp(44px,8vw,92px));text-wrap:balance;overflow-wrap:anywhere;padding:0 8px;margin:0}
 .word.idle{font-style:italic;color:var(--mute)}
-.word.tick{animation:tick var(--d,60ms) linear}
+.word.tick{animation:tick var(--d,60ms) steps(4,end)}
 @keyframes tick{from{transform:translateY(-55%);opacity:.35}to{transform:none;opacity:1}}
-.hint{max-width:58ch;font-size:clamp(15px,1.9vh,17px);color:var(--ink);min-height:4.5em;margin:0;transition:opacity .25s}
-.hint a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.hint{max-width:58ch;font-size:clamp(15px,1.9vh,17px);color:var(--ink);min-height:4.5em;margin:0;padding:2px 6px;background:color-mix(in srgb,var(--bg) 88%,transparent);transition:opacity .25s steps(3)}
+.hint a{color:var(--ink);text-decoration-thickness:2px;text-decoration-style:dotted;text-underline-offset:4px;white-space:nowrap}
+.hint a:hover{color:var(--acc)}
 .hint .q{color:var(--mute)}
-.roll{font:600 18px "Instrument Sans",system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 44px;cursor:pointer;transition:transform .1s}
-.roll:active{transform:scale(.97)}
+.roll{font:600 18px "Instrument Sans",system-ui,sans-serif;color:#fff;border:0;min-height:56px;padding:0 48px;cursor:pointer;clip-path:var(--steps);background:var(--shade) repeat-x 0 100%/24px 56px,var(--acc);transition:transform .1s steps(2)}
+.roll:hover{background:var(--shade) repeat-x 0 100%/24px 40px,var(--acc)}
+.roll:active{transform:translateY(2px)}
 .roll:disabled{opacity:.6;cursor:default}
-.small{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:44px}
-.small button{font:500 15px "Instrument Sans",system-ui,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
-.small button:hover:not(:disabled){border-color:var(--mute)}
-.small button:disabled{opacity:.4;cursor:default}
-.small button.on{border-color:var(--acc);color:var(--acc);opacity:1}
-button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:3px}
-.keys{font-size:13px;color:var(--mute);margin:0}
+.roll:focus-visible{outline:none;background:var(--shade) repeat-x 0 100%/24px 28px,color-mix(in srgb,var(--acc) 80%,var(--ink))}
+.small{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:44px}
+.small button{position:relative;isolation:isolate;font:500 15px "Instrument Sans",system-ui,sans-serif;background:var(--rule);border:0;color:var(--ink);min-height:44px;padding:0 20px;cursor:pointer;clip-path:var(--steps-in)}
+.small button::before{content:"";position:absolute;inset:2px;z-index:-1;background:var(--bg);clip-path:var(--steps-in)}
+.small button:hover:not(:disabled),.small button:focus-visible{background:var(--mute);outline:none}
+.small button:focus-visible{background:var(--acc)}
+.small button:disabled{opacity:.45;cursor:default}
+.small button.on{background:var(--acc);color:var(--acc);opacity:1}
+a:focus-visible{outline:2px dotted var(--acc);outline-offset:3px}
+.keys{font-size:11px;color:var(--mute);margin:0}
 @media(max-height:560px){.hint{min-height:0}.keys{display:none}}
 @media(prefers-reduced-motion:reduce){.word.tick{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
 <main>
-  <div class="cat" id="cat">System Design Roll</div>
+  <div class="cat px" id="cat">System Design Roll</div>
   <div class="slot"><p class="word idle" id="word">Press roll</p></div>
   <p class="hint" id="hint">You'll get one system design concept, where to start, and a question to answer by the end of the day.</p>
   <button class="roll" id="roll">Roll</button>
@@ -58,7 +71,7 @@ button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--a
     <button id="know" disabled>I already know this</button>
     <button id="learn" disabled>Mark learned</button>
   </div>
-  <p class="keys" id="keys">Space to roll</p>
+  <p class="keys px" id="keys">Space to roll</p>
 </main>
 <script>
 {
@@ -104,6 +117,44 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=Object.assign(S,o)}catc
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let rolling=false;
+const B8=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+const thr=(x,y)=>(B8[(y&7)*8+(x&7)]+.5)/64;
+function ditherSVG(cols,rows,cell,fill,density){let r='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(density(y/(rows-1))>thr(x,y))r+=`<rect x="${x*cell}" y="${y*cell}" width="${cell}" height="${cell}"/>`;return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols*cell}" height="${rows*cell}" shape-rendering="crispEdges" fill="${fill}">${r}</svg>`)}")`}
+document.documentElement.style.setProperty('--fade',ditherSVG(8,14,3,'#000',v=>1.02-v*1.04));
+document.documentElement.style.setProperty('--shade',ditherSVG(12,28,2,'rgba(0,0,0,.2)',v=>v*.62));
+const cv=$('field'),cx=cv.getContext('2d');
+let W=0,H=0,img=null,px=null,mask=null,dot=0,boost=0,phase=0,last=0;
+function colour(){const m=getComputedStyle(cv).color.match(/[\d.]+/g).map(Number);dot=(255<<24|m[2]<<16|m[1]<<8|m[0])>>>0}
+function resize(){
+  const cell=innerWidth<640?3:4;W=Math.ceil(innerWidth/cell);H=Math.ceil(innerHeight/cell);
+  cv.width=W;cv.height=H;cv.style.width=W*cell+'px';cv.style.height=H*cell+'px';
+  img=cx.createImageData(W,H);px=new Uint32Array(img.data.buffer);mask=new Float32Array(W*H);
+  const narrow=innerWidth<640;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const dx=(x/W-.5)/(narrow?.62:.5),dy=(y/H-.5)/.5,d=Math.sqrt(dx*dx+dy*dy);
+    const s=Math.min(1,Math.max(0,(d-(narrow?.62:.5))/.75));mask[y*W+x]=s*s*(3-2*s);
+  }
+  draw();
+}
+function draw(){
+  const t=phase;
+  for(let y=0;y<H;y++){const ny=y/H*3.4-t*.15;for(let x=0;x<W;x++){
+    const i=y*W+x,m=mask[i];if(m<.02){px[i]=0;continue}
+    const nx=x/W;
+    const f=(Math.sin(nx*2.6+t*.2)+Math.sin(ny+Math.sin(nx*1.7+t*.11)*1.4)+Math.sin((nx+y/H)*2.1-t*.17))/6+.5;
+    px[i]=m*(.18+.7*f)>thr(x,y)?dot:0;
+  }}
+  cx.putImageData(img,0,0);
+}
+function loop(now){
+  if(!document.hidden&&now-last>66){phase+=Math.min(now-last,200)/1000*(1+boost*4);last=now;boost*=.93;draw()}
+  requestAnimationFrame(loop);
+}
+colour();resize();
+addEventListener('resize',resize);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colour();draw()});
+if(!reduce)requestAnimationFrame(loop);
+
 const pool=()=>{const u=new Set([...S.done,...S.known]);return T.filter(x=>!u.has(x.t)&&!(S.cur&&x.t===S.cur.t))};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function size(t){const n=t.length;$('word').style.setProperty('--fs',n>50?'clamp(28px,4.6vw,54px)':n>42?'clamp(32px,5.2vw,60px)':n>26?'clamp(38px,6.5vw,76px)':'clamp(44px,8vw,92px)')}
@@ -132,7 +183,7 @@ function roll(){
   const p=pool();
   if(!p.length){S.cur=null;save();show();$('hint').textContent='You have been through every topic. Impressive.';return}
   const final=rnd(p);
-  rolling=true;$('roll').disabled=true;
+  rolling=true;$('roll').disabled=true;boost=1;
   $('cat').style.opacity=0;$('hint').style.opacity=0;
   const steps=reduce?0:22;let i=0;
   const next=()=>{

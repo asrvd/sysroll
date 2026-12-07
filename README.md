@@ -5,9 +5,10 @@ A daily "roll a topic" page for system design and architecture. The sibling of [
 Press **Roll** (or Space) and a split-flap slot settles on one concept, with where to start reading and a question to answer by the end of the day. Mark it **learned** or **already known** and it leaves the pool.
 
 - 376 topics across 15 categories: distributed systems, databases and storage, caching and CDNs, messaging and streaming, API and service design, networking and the edge, frontend architecture, infrastructure and platform, reliability and observability, performance and capacity, scalability patterns, security architecture, data platforms, "Design X" classics, and real systems and papers.
-- One self-contained `index.html`: no build step, no framework, no backend. Only Google Fonts (Instrument Serif and Instrument Sans) loads from the network.
+- One self-contained `index.html`: no build step, no framework, no backend. Only Google Fonts (Instrument Serif, Instrument Sans and Silkscreen) loads from the network.
 - Progress lives in `localStorage` under `sysroll-v1`, so it never collides with sweroll.
-- Light and dark follow the system setting.
+- Dithered look: a low-resolution 8x8 Bayer canvas behind the page drifts slowly (about 15 fps, paused in background tabs, static under reduced motion), with dithered slot fades, pixel-stepped buttons and Silkscreen for the small labels.
+- Light and dark follow the system setting, dither colours included.
 
 ## Run
 
