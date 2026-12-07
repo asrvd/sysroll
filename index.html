@@ -15,7 +15,7 @@
    COLOUR white or near-black ground, cool grey dots, one cobalt accent on the roll button
    TYPE Instrument Serif display, Instrument Sans text, Silkscreen for the small labels
    LAYOUT one centred column filling the screen, no scroll */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d10);--ink:light-dark(#121212,#f1f0ee);--mute:light-dark(#686a73,#9a9ba3);--rule:light-dark(#cfd2da,#33363f);--dot:light-dark(#dde0ea,#1e2130);--acc:light-dark(#2147d6,#4a6fff);
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d10);--ink:light-dark(#121212,#f1f0ee);--mute:light-dark(#686a73,#9a9ba3);--rule:light-dark(#cfd2da,#33363f);--dot:light-dark(#dde0ea,#1e2130);--acc:light-dark(#2147d6,#4a6fff);--acc-ink:light-dark(#1d3fc4,#7d97ff);--surface:light-dark(#f6f7fa,#15171d);--slot:clamp(128px,24vh,220px);--fade:30px;
 --steps:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),0 8px,4px 8px,4px 4px,8px 4px);
 --steps-in:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 6px),0 calc(100% - 6px),0 6px,2px 6px,2px 2px,6px 2px)}
 :root[data-theme=light]{color-scheme:light}
@@ -25,52 +25,60 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden;display:flex}
 ::selection{background:var(--acc);color:#fff}
 #field{position:fixed;inset:0;z-index:0;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;color:var(--dot)}
-main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:max(20px,env(safe-area-inset-top)) max(20px,5vw) max(20px,env(safe-area-inset-bottom));text-align:center;max-width:960px;margin:0 auto}
-.px{font-family:"Silkscreen","Instrument Sans",monospace;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
-.cat{font-size:13px;color:var(--mute);min-height:1.5em;transition:opacity .2s steps(3)}
-.slot{width:100%;height:clamp(150px,30vh,280px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
- -webkit-mask:var(--mtop) repeat-x 0 0/24px 42px,linear-gradient(#000 0 0) 0 42px/100% calc(100% - 84px) no-repeat,var(--mbot) repeat-x 0 100%/24px 42px;
- mask:var(--mtop) repeat-x 0 0/24px 42px,linear-gradient(#000 0 0) 0 42px/100% calc(100% - 84px) no-repeat,var(--mbot) repeat-x 0 100%/24px 42px}
-.word{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:var(--fs,clamp(44px,8vw,92px));text-wrap:balance;overflow-wrap:anywhere;padding:0 8px;margin:0}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.4vh,32px);padding:max(24px,env(safe-area-inset-top)) max(20px,5vw) calc(max(16px,env(safe-area-inset-bottom)) + 40px);text-align:center;max-width:960px;margin:0 auto}
+.px{font-family:"Silkscreen","Instrument Sans",monospace;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.top{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cat{font-size:12px;line-height:16px;color:var(--mute);min-height:16px;transition:opacity .2s steps(3)}
+.slot{width:100%;height:var(--slot);transition:height .16s steps(4);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ -webkit-mask:var(--mtop) repeat-x 0 0/24px var(--fade),linear-gradient(#000 0 0) 0 var(--fade)/100% calc(100% - 2 * var(--fade)) no-repeat,var(--mbot) repeat-x 0 100%/24px var(--fade);
+ mask:var(--mtop) repeat-x 0 0/24px var(--fade),linear-gradient(#000 0 0) 0 var(--fade)/100% calc(100% - 2 * var(--fade)) no-repeat,var(--mbot) repeat-x 0 100%/24px var(--fade)}
+.word{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:var(--fs,clamp(44px,8vw,92px));color:var(--acc-ink);text-wrap:balance;overflow-wrap:anywhere;padding:0 8px;margin:0}
 .word.idle{font-style:italic;color:var(--mute)}
 .word.tick{animation:tick var(--d,60ms) steps(4,end)}
 @keyframes tick{from{transform:translateY(-55%);opacity:.35}to{transform:none;opacity:1}}
-.hint{max-width:58ch;font-size:clamp(15px,1.9vh,17px);color:var(--ink);min-height:4.5em;margin:0;transition:opacity .25s steps(3)}
+.hint{max-width:48ch;font-size:16px;line-height:1.6;color:var(--ink);min-height:4.8em;margin:0;text-wrap:pretty;transition:opacity .25s steps(3)}
 .hint a{color:var(--ink);text-decoration-thickness:2px;text-decoration-style:dotted;text-underline-offset:4px;white-space:nowrap}
-.hint a:hover{color:var(--acc)}
+.hint a:hover{color:var(--acc-ink)}
 .hint .q{color:var(--mute)}
+.actions{display:flex;flex-direction:column;align-items:center;gap:16px}
 .rollwrap{position:relative;display:inline-block;line-height:0}
 .rollwrap::before{content:"";position:absolute;inset:0;transform:translate(4px,4px);clip-path:var(--steps);background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/4px 4px;opacity:.55}
-.roll{position:relative;font:600 18px "Instrument Sans",system-ui,sans-serif;color:#fff;border:0;min-height:56px;padding:0 48px;cursor:pointer;clip-path:var(--steps);background:var(--shade) repeat-x 0 100%/24px 56px,var(--acc);transition:transform .1s steps(2)}
-.roll:hover{background:var(--shade) repeat-x 0 100%/24px 40px,var(--acc)}
+.roll{position:relative;font:600 17px "Instrument Sans",system-ui,sans-serif;color:#fff;border:0;min-height:52px;min-width:168px;padding:0 48px;cursor:pointer;clip-path:var(--steps);background:var(--shade) repeat-x 0 100%/24px 52px,var(--acc);transition:transform .1s steps(2)}
+.roll:hover{background:var(--shade) repeat-x 0 100%/24px 38px,var(--acc)}
 .roll:active{transform:translate(2px,2px)}
-.roll:disabled{opacity:.6;cursor:default}
-.roll:focus-visible{outline:none;background:var(--shade) repeat-x 0 100%/24px 28px,color-mix(in srgb,var(--acc) 80%,var(--ink))}
-.small{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:44px}
-.small button{position:relative;isolation:isolate;font:500 15px "Instrument Sans",system-ui,sans-serif;background:var(--rule);border:0;color:var(--ink);min-height:44px;padding:0 20px;cursor:pointer;clip-path:var(--steps-in)}
-.small button::before{content:"";position:absolute;inset:2px;z-index:-1;background:var(--bg);clip-path:var(--steps-in)}
-.small button:hover:not(:disabled),.small button:focus-visible{background:var(--mute);outline:none}
-.small button:focus-visible{background:var(--acc)}
-.small button:disabled{opacity:.45;cursor:default}
-.small button.on{background:var(--acc);color:var(--acc);opacity:1}
+.roll:disabled{cursor:default;background:var(--shade) repeat-x 0 100%/24px 52px,color-mix(in srgb,var(--acc) 70%,var(--bg))}
+.roll:focus-visible{outline:none;background:var(--shade) repeat-x 0 100%/24px 26px,color-mix(in srgb,var(--acc) 80%,var(--ink))}
+.small{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.small button{position:relative;isolation:isolate;font:500 14px/1 "Instrument Sans",system-ui,sans-serif;background:var(--rule);border:0;color:var(--ink);min-height:40px;padding:0 18px;cursor:pointer;clip-path:var(--steps-in)}
+.small button::before{content:"";position:absolute;inset:2px;z-index:-1;background:var(--surface);clip-path:var(--steps-in)}
+.small button:hover:not(:disabled){background:var(--mute)}
+.small button:focus-visible{background:var(--acc);outline:none}
+.small button:disabled{color:var(--mute);cursor:default}
+.small button.on{background:var(--acc);color:var(--acc-ink)}
+.small button.on::before{background:color-mix(in srgb,var(--acc) 9%,var(--surface))}
 a:focus-visible{outline:2px dotted var(--acc);outline-offset:3px}
-.keys{font-size:11px;color:var(--mute);margin:0}
-@media(max-height:560px){.hint{min-height:0}.keys{display:none}}
+.keys{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:1;font-size:11px;line-height:16px;color:var(--mute);margin:0;text-align:center;pointer-events:none}
+@media(max-width:480px){:root{--slot:clamp(132px,22vh,190px);--fade:24px}main{gap:22px}.hint{font-size:15.5px}.small button{padding:0 14px}}
+@media(max-height:560px){:root{--slot:120px;--fade:18px}main{gap:14px}.hint{min-height:0}}
 @media(prefers-reduced-motion:reduce){.word.tick{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
 <main>
-  <div class="cat px" id="cat">System Design Roll</div>
-  <div class="slot"><p class="word idle" id="word">Press roll</p></div>
-  <p class="hint" id="hint">You'll get one system design concept, where to start, and a question to answer by the end of the day.</p>
-  <span class="rollwrap"><button class="roll" id="roll">Roll</button></span>
-  <div class="small">
-    <button id="know" disabled>I already know this</button>
-    <button id="learn" disabled>Mark learned</button>
+  <div class="top">
+    <div class="cat px" id="cat">System Design Roll</div>
+    <div class="slot"><p class="word idle" id="word">Press roll</p></div>
   </div>
-  <p class="keys px" id="keys">Space to roll</p>
+  <p class="hint" id="hint">You'll get one system design concept, where to start, and a question to answer by the end of the day.</p>
+  <div class="actions">
+    <span class="rollwrap"><button class="roll" id="roll">Roll</button></span>
+    <div class="small">
+      <button id="know" disabled>I already know this</button>
+      <button id="learn" disabled>Mark learned</button>
+    </div>
+  </div>
+  <p class="keys px" id="keys"></p>
 </main>
 <script>
 {
@@ -119,13 +127,16 @@ let rolling=false;
 const B8=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
 const thr=(x,y)=>(B8[(y&7)*8+(x&7)]+.5)/64;
 function ditherSVG(cols,rows,cell,fill,density){let r='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(density(y/(rows-1))>thr(x,y))r+=`<rect x="${x*cell}" y="${y*cell}" width="${cell}" height="${cell}"/>`;return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols*cell}" height="${rows*cell}" shape-rendering="crispEdges" fill="${fill}">${r}</svg>`)}")`}
-document.documentElement.style.setProperty('--mtop',ditherSVG(8,14,3,'#000',v=>v*1.04-.02));
-document.documentElement.style.setProperty('--mbot',ditherSVG(8,14,3,'#000',v=>1.02-v*1.04));
+let fadeRows=0;
+function fades(){const n=Math.max(4,Math.round((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fade'))||30)/3));if(n===fadeRows)return;fadeRows=n;
+  document.documentElement.style.setProperty('--mtop',ditherSVG(8,n,3,'#000',v=>v*1.04-.02));
+  document.documentElement.style.setProperty('--mbot',ditherSVG(8,n,3,'#000',v=>1.02-v*1.04))}
+fades();
 document.documentElement.style.setProperty('--shade',ditherSVG(12,28,2,'rgba(0,0,0,.2)',v=>v*.62));
 const cv=$('field'),cx=cv.getContext('2d');
 let LX=-99,LY=-99,LR2=900,lamp=0,lampOn=false,cellPx=4,W=0,H=0,img=null,px=null,mask=null,dot=0,boost=0,phase=0,last=0;
 function colour(){const m=getComputedStyle(cv).color.match(/[\d.]+/g).map(Number);dot=(255<<24|m[2]<<16|m[1]<<8|m[0])>>>0}
-function resize(){
+function resize(){fades();
   const cell=cellPx=innerWidth<640?3:4;W=Math.ceil(innerWidth/cell);H=Math.ceil(innerHeight/cell);
   cv.width=W;cv.height=H;cv.style.width=W*cell+'px';cv.style.height=H*cell+'px';
   img=cx.createImageData(W,H);px=new Uint32Array(img.data.buffer);mask=new Float32Array(W*H);
@@ -153,14 +164,17 @@ function loop(now){
 }
 colour();resize();
 addEventListener('resize',resize);
+addEventListener('resize',()=>{if(!rolling)fit()});document.fonts&&document.fonts.ready.then(()=>{if(!rolling)fit()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colour();draw()});
 if(!reduce){requestAnimationFrame(loop);if(matchMedia('(hover: hover) and (pointer: fine)').matches){addEventListener('pointermove',e=>{LX=e.clientX/cellPx;LY=e.clientY/cellPx;lampOn=true});document.documentElement.addEventListener('pointerleave',()=>lampOn=false)}}
 
 const pool=()=>{const u=new Set([...S.done,...S.known]);return T.filter(x=>!u.has(x.t)&&!(S.cur&&x.t===S.cur.t))};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function size(t){const n=t.length;$('word').style.setProperty('--fs',n>50?'clamp(28px,4.6vw,54px)':n>42?'clamp(32px,5.2vw,60px)':n>26?'clamp(38px,6.5vw,76px)':'clamp(44px,8vw,92px)')}
-function setWord(t,idle,d){const w=$('word');w.textContent=t;w.classList.toggle('idle',!!idle);size(t);if(d&&!reduce){w.style.setProperty('--d',d+'ms');w.classList.remove('tick');void w.offsetWidth;w.classList.add('tick')}}
-function count(){const n=S.done.length+S.known.length;$('keys').textContent='Space to roll'+(n?' · '+S.done.length+' learned, '+S.known.length+' known of '+T.length:' · '+T.length+' topics')}
+function size(t){const n=t.length;$('word').style.setProperty('--fs',n>50?'clamp(26px,min(4.6vw,6.2vh),54px)':n>42?'clamp(30px,min(5.2vw,7vh),60px)':n>26?'clamp(34px,min(6.5vw,8vh),76px)':'clamp(40px,min(8vw,11vh),92px)')}
+function fit(){const w=$('word'),f=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fade'))||30;w.parentElement.style.height=Math.ceil(w.offsetHeight+2*f+8)+'px'}
+function setWord(t,idle,d){const w=$('word');w.textContent=t;w.classList.toggle('idle',!!idle);size(t);if(!d)fit();if(d&&!reduce){w.style.setProperty('--d',d+'ms');w.classList.remove('tick');void w.offsetWidth;w.classList.add('tick')}}
+const kb=matchMedia('(hover: hover) and (pointer: fine)').matches;
+function count(){const n=S.done.length+S.known.length;$('keys').textContent=(kb?'Space to roll · ':'')+(n?S.done.length+' learned, '+S.known.length+' known of '+T.length:T.length+' topics')}
 function show(){
   const c=S.cur;count();
   if(!c){setWord(pool().length?'Press roll':'All done',true);$('know').disabled=$('learn').disabled=true;return}
