@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design Roll</title>
+<meta name="description" content="Roll one system design or architecture topic a day: where to start, and a question to answer by tonight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, one ritual a day, sibling of sweroll
+   IDEA a split-flap slot that spins and settles on one system design topic
+   PICTURE the topic itself, set huge in Instrument Serif inside a window
+   COLOUR white or near-black ground, ink, one cobalt accent on the roll button
+   TYPE Instrument Serif display + Instrument Sans text
+   LAYOUT one centred column filling the screen, no scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#121212,#f1f0ee);--mute:light-dark(#6d6d72,#9a9aa0);--rule:light-dark(#e6e6e8,#26262a);--acc:light-dark(#2147d6,#4a6fff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden;display:flex}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:max(20px,env(safe-area-inset-top)) max(20px,5vw) max(20px,env(safe-area-inset-bottom));text-align:center;max-width:960px;margin:0 auto}
+.cat{font-size:15px;font-weight:500;color:var(--mute);min-height:1.5em;transition:opacity .2s}
+.slot{width:100%;height:clamp(150px,30vh,280px);position:relative;overflow:hidden;border-block:1px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.slot::before,.slot::after{content:"";position:absolute;left:0;right:0;height:28%;z-index:1;pointer-events:none}
+.slot::before{top:0;background:linear-gradient(var(--bg),transparent)}
+.slot::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.word{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:var(--fs,clamp(44px,8vw,92px));text-wrap:balance;overflow-wrap:anywhere;padding:0 8px;margin:0}
+.word.idle{font-style:italic;color:var(--mute)}
+.word.tick{animation:tick var(--d,60ms) linear}
+@keyframes tick{from{transform:translateY(-55%);opacity:.35}to{transform:none;opacity:1}}
+.hint{max-width:58ch;font-size:clamp(15px,1.9vh,17px);color:var(--ink);min-height:4.5em;margin:0;transition:opacity .25s}
+.hint a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.hint .q{color:var(--mute)}
+.roll{font:600 18px "Instrument Sans",system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 44px;cursor:pointer;transition:transform .1s}
+.roll:active{transform:scale(.97)}
+.roll:disabled{opacity:.6;cursor:default}
+.small{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:44px}
+.small button{font:500 15px "Instrument Sans",system-ui,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.small button:hover:not(:disabled){border-color:var(--mute)}
+.small button:disabled{opacity:.4;cursor:default}
+.small button.on{border-color:var(--acc);color:var(--acc);opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:3px}
+.keys{font-size:13px;color:var(--mute);margin:0}
+@media(max-height:560px){.hint{min-height:0}.keys{display:none}}
+@media(prefers-reduced-motion:reduce){.word.tick{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="cat" id="cat">System Design Roll</div>
+  <div class="slot"><p class="word idle" id="word">Press roll</p></div>
+  <p class="hint" id="hint">You'll get one system design concept, where to start, and a question to answer by the end of the day.</p>
+  <button class="roll" id="roll">Roll</button>
+  <div class="small">
+    <button id="know" disabled>I already know this</button>
+    <button id="learn" disabled>Mark learned</button>
+  </div>
+  <p class="keys" id="keys">Space to roll</p>
+</main>
+<script>
+{
+const RAW={
+"Distributed systems":"CAP theorem|PACELC theorem|Linearizability|Sequential consistency|Causal consistency|Eventual consistency|Read-your-writes guarantee|Monotonic reads|Raft leader election and log replication|Paxos and Multi-Paxos|Viewstamped replication|FLP impossibility result|Byzantine fault tolerance and PBFT|Lamport clocks|Vector clocks|Hybrid logical clocks|Spanner TrueTime and commit wait|Clock skew and NTP drift|Quorum reads and writes (R + W > N)|Sloppy quorums and hinted handoff|Leaderless replication (Dynamo-style)|Single-leader replication|Multi-leader replication and conflict resolution|Chain replication|State machine replication|Leases and fencing tokens|Split brain|Gossip protocols|SWIM membership protocol|Phi accrual failure detector|Two-phase commit|CRDTs|Merkle trees for anti-entropy|Read repair|The two generals problem|Consistent hashing with virtual nodes|Rendezvous hashing|Coordination services (ZooKeeper, etcd)|Distributed locks and the Redlock debate",
+"Databases & storage":"B-tree vs LSM tree trade-offs|B+ tree page splits|LSM compaction (size-tiered vs leveled)|Memtables and SSTables|Bloom filters in storage engines|Write-ahead log (WAL)|MVCC|Transaction isolation levels|Snapshot isolation|Serializable snapshot isolation|Write skew|Phantom reads and predicate locks|Lost updates and SELECT FOR UPDATE|Two-phase locking|Optimistic concurrency control|Secondary indexes (local vs global)|Covering and composite indexes|Hash vs range sharding|Choosing a shard key|Resharding without downtime|Read replicas and replication lag|Change data capture (CDC)|Logical vs physical replication|Point-in-time recovery|Column stores vs row stores|NewSQL (Spanner, CockroachDB)|Wide-column stores (Cassandra, Bigtable)|Document vs relational modelling|Denormalization trade-offs|Connection pooling (PgBouncer)|Online schema migrations (expand and contract)|Object storage semantics (S3)|Erasure coding vs replication|Time-series databases|Vector indexes (HNSW, IVF)|Multi-tenant data isolation",
+"Caching & CDNs":"Cache-aside|Read-through and write-through caches|Write-behind caching|Cache invalidation strategies|TTLs with jitter|Cache stampede and request coalescing|Probabilistic early expiration|LRU vs LFU vs TinyLFU eviction|Negative caching|Hot keys in a distributed cache|Memcache at Facebook (leases)|Redis Cluster hash slots|Two-tier caching (local + remote)|CDN cache keys and edge caching|Cache-Control and stale-while-revalidate|Origin shielding|CDN purges and surrogate keys|Edge compute (Workers, Lambda@Edge)|Signed URLs for private content|ETags and conditional requests|Caching personalised pages|Cache warming after a deploy",
+"Messaging & streaming":"Message queues vs event logs|Kafka partitions and consumer groups|Kafka offset commit strategies|Kafka exactly-once semantics|At-least-once delivery with idempotent consumers|At-most-once delivery|Per-key message ordering|Dead-letter queues|Poison messages|Backpressure|Consumer lag|Log compaction|Fan-out with pub/sub|Competing consumers|Delayed and scheduled messages|SQS visibility timeouts|RabbitMQ exchanges and routing|Pulsar's segmented storage (BookKeeper)|Schema evolution and a schema registry|Event-carried state transfer|Deduplication windows|Kafka ISR and acks=all|Consumer group rebalancing",
+"API & service design":"REST resource modelling|gRPC and Protocol Buffers|GraphQL and the N+1 problem|GraphQL federation|Idempotency keys for POST|API versioning strategies|Cursor vs offset pagination|Token bucket and leaky bucket|Sliding window rate limiting|API gateways|Backend for frontend (BFF)|Webhooks: delivery, retries, signatures|Long polling vs SSE vs WebSockets|Long-running operations APIs|Field masks and partial responses|Error models (RFC 9457 problem details)|Bulk and batch endpoints|Consumer-driven contract testing|Backward-compatible schema changes|Optimistic locking with ETags (If-Match)|Async request-reply pattern|Microservices vs modular monolith",
+"Networking & the edge":"L4 vs L7 load balancing|Round robin vs least-connections balancing|Power of two random choices|Maglev consistent hashing|DNS resolution and TTLs|DNS-based global load balancing|Anycast routing|BGP and route leaks|TLS 1.3 handshake|TLS termination vs passthrough|mTLS between services|HTTP/2 multiplexing and head-of-line blocking|HTTP/3 and QUIC|TCP congestion control (BBR vs CUBIC)|Connection reuse and keep-alive|Reverse proxies (Nginx, Envoy)|Connection draining|Direct server return|NAT and conntrack limits|Latency-based and geo routing|DDoS mitigation at the edge|Scaling WebSockets and sticky sessions",
+"Frontend architecture":"SSR vs SSG vs CSR vs ISR|Hydration cost and partial hydration|Islands architecture|React Server Components|Streaming SSR|Resumability (Qwik)|Micro-frontends|Module federation|Client state vs server state|Optimistic UI and rollback|Offline-first with service workers|Local-first software and sync engines|Collaborative editing with Yjs and Automerge|Edge rendering|Code splitting and route-based chunking|Core Web Vitals (LCP, INP, CLS)|Responsive image pipelines|Design systems at scale|Frontend monorepos (Turborepo, Nx)|Client-side feature flags|Real user monitoring (RUM)|Content-hashed assets and cache busting",
+"Infrastructure & platform":"Kubernetes reconciliation loops|Pods, Deployments and ReplicaSets|Kubernetes scheduling (requests, limits, affinity)|Horizontal pod autoscaling|Cluster autoscaling|StatefulSets and persistent volumes|Kubernetes operators|Service mesh (Istio, Linkerd)|Sidecar vs ambient mesh|Terraform state and drift|GitOps (Argo CD, Flux)|Immutable infrastructure|Blue-green deployments|Canary releases|Rolling updates and maxSurge|Decoupling deploy from release|Progressive delivery|Container supply chain (SBOMs, signing)|Multi-region active-active|Active-passive failover|Serverless cold starts|Internal developer platforms|Multi-tenancy in Kubernetes|Spot and preemptible capacity",
+"Reliability & observability":"SLIs, SLOs and error budgets|Burn-rate alerting|Timeouts and deadline propagation|Retries with exponential backoff and jitter|Retry budgets|Circuit breakers|Bulkheads|Load shedding|Graceful degradation|Admission control and bounded queues|Liveness vs readiness probes|Distributed tracing (OpenTelemetry)|Head vs tail trace sampling|RED and USE methods|Metrics cardinality|Structured logs and correlation IDs|Chaos engineering|Game days|Blameless postmortems|Metastable failures|Static stability|Avoiding insurmountable queue backlogs|RPO and RTO|Backup restore drills|Jepsen testing|Synthetic monitoring",
+"Performance & capacity":"Little's law|Back-of-the-envelope estimation|Latency numbers every engineer should know|Amdahl's law|Universal Scalability Law|Queueing theory basics (M/M/1)|Capacity planning|Open vs closed load-testing models|Coordinated omission|Percentiles vs averages|The tail at scale and hedged requests|Autoscaling signals|Cost per request",
+"Scalability patterns":"CQRS|Event sourcing|Sagas (orchestration vs choreography)|Transactional outbox|Inbox pattern and idempotent receivers|Cell-based architecture|Shuffle sharding|Strangler fig migration|Anti-corruption layer|Database per service|Shared-nothing architecture|Stateless services and externalised sessions|Read/write splitting|Materialised views|Fan-out on write vs fan-out on read|Precomputed read models|Work queues and worker pools|Batching and micro-batching|Key salting for hot partitions|Sharded counters|Bounded contexts (DDD)|Hexagonal architecture|Event-driven architecture|Leader-elected singleton jobs",
+"Security architecture":"OAuth 2.0 authorization code with PKCE|OpenID Connect|JWTs vs opaque session tokens|Token revocation and short-lived tokens|Refresh token rotation|RBAC vs ABAC vs ReBAC|Google Zanzibar|Zero trust and BeyondCorp|SPIFFE and workload identity|Secrets management (Vault, KMS)|Envelope encryption|Key rotation|Encryption at rest vs in transit|Tenant isolation boundaries|SAML single sign-on|Passkeys and WebAuthn|Least-privilege IAM design|Tamper-evident audit logs|Abuse prevention and bot mitigation|SSRF and cloud metadata endpoints|Supply chain security (SLSA)|Defence in depth|Network segmentation and private endpoints",
+"Data platforms":"Batch vs stream processing|Lambda vs Kappa architecture|Lake vs warehouse vs lakehouse|Apache Iceberg table format|Delta Lake transaction log|Parquet and columnar file formats|Partitioning and small files in a lake|ETL vs ELT|Event time vs processing time|Watermarks and late data|Tumbling, sliding and session windows|Stream-stream joins|Flink checkpoints and exactly-once|MapReduce|Spark shuffles and data skew|The Dataflow model|Data contracts|Data lineage|Slowly changing dimensions|Star schema|Reverse ETL|Feature stores|Streaming CDC into a lakehouse|Airflow DAGs and backfills",
+"Design X":"Design a URL shortener|Design a news feed|Design a chat system|Design a distributed rate limiter|Design a payments ledger|Design search autocomplete|Design a notification system|Design a web crawler|Design a unique ID generator|Design a key-value store|Design a distributed message queue|Design ride-hailing dispatch|Design proximity search (geohash, quadtree)|Design a video streaming platform|Design a file sync service like Dropbox|Design a collaborative document editor|Design a ticket booking system|Design a real-time leaderboard|Design a metrics monitoring system|Design a distributed job scheduler|Design a hotel reservation system|Design an ad click aggregator|Design a stock exchange matching engine|Design Pastebin|Design maps routing and ETAs|Design a digital wallet|Design an email service|Design a distributed cache|Design a top-K heavy hitters service|Design a feature flag service|Design an online code judge|Design an S3-like object store",
+"Real systems & papers":"Google File System|Bigtable|Amazon's Dynamo paper|Spanner|Chubby lock service|Borg|The Log (Jay Kreps)|Facebook TAO|Cassandra's architecture|Amazon Aurora: storage separated from compute|DynamoDB (USENIX ATC 2022)|Dapper|Monarch|Slicer auto-sharding|Calvin deterministic database|FoundationDB simulation testing|Discord's move from Cassandra to ScyllaDB|Figma's multiplayer architecture|Shopify's pod architecture|Vitess and YouTube's MySQL sharding|Cloudflare Quicksilver|Amazon S3 strong consistency|Stripe's online migrations at scale|Slack's Flannel edge cache"
+};
+const START={
+"Distributed systems":["DDIA (Kleppmann) on replication, the trouble with distributed systems, and consistency and consensus, or his Cambridge distributed systems lectures","What can fail here, and what does the system still promise when it does?"],
+"Databases & storage":["the storage, transactions and partitioning chapters of DDIA, or CMU 15-445 (Andy Pavlo) on YouTube","What does one read and one write cost, and which one did this make cheaper?"],
+"Caching & CDNs":["the AWS Builders' Library post \u201cCaching challenges and strategies\u201d and Cloudflare's Learning Center","What goes stale, who notices, and how fast does it heal?"],
+"Messaging & streaming":["the Design section of the Apache Kafka docs, then microservices.io for the patterns","What happens when a message is lost, duplicated or arrives out of order?"],
+"API & service design":["Google's API Improvement Proposals (aip.dev) and Stripe's API docs as a reference design","What happens when a client retries, times out, or is three versions behind?"],
+"Networking & the edge":["High Performance Browser Networking by Ilya Grigorik (free at hpbn.co) and Cloudflare's Learning Center","Can you trace one request through this, hop by hop, with rough latencies?"],
+"Frontend architecture":["patterns.dev and web.dev, plus Ink & Switch's \u201cLocal-first software\u201d essay for the sync side","What does the user feel on a slow phone, and what does the server pay for it?"],
+"Infrastructure & platform":["the Kubernetes docs (Concepts) and the \u201cBorg, Omega, and Kubernetes\u201d paper","What does this automate, and what does it look like when it fails at 3 a.m.?"],
+"Reliability & observability":["Google's free SRE book and the AWS Builders' Library","How would you know it's broken before users do, and how does it fail gracefully?"],
+"Performance & capacity":["\u201cThe Tail at Scale\u201d (Dean & Barroso) and Brendan Gregg's site","Which number would you measure, and what value tells you you're done?"],
+"Scalability patterns":["microservices.io (Chris Richardson) and Martin Fowler's site","What breaks first at 10x traffic, and how would you fix it?"],
+"Security architecture":["the OWASP Cheat Sheet Series and NIST SP 800-207 (Zero Trust Architecture)","Where is the trust boundary, and what does an attacker get if they cross it?"],
+"Data platforms":["Fundamentals of Data Engineering (Reis & Housley) and Tyler Akidau's \u201cStreaming 101\u201d","What does the data look like before and after, and how late can it be?"],
+"Design X":["System Design Interview by Alex Xu (vol. 1 or 2) or the ByteByteGo blog, then sketch it yourself before reading","Sketch it: components, data flow, the numbers, and what breaks first at 10x."],
+"Real systems & papers":["the original paper or engineering blog post, plus a summary from Murat Demirbas or The Morning Paper archive","What problem forced them to build it, and what did they trade away?"]
+};
+const T=[],seen=new Set();
+for(const [c,s] of Object.entries(RAW))for(const raw of s.split('|')){const t=raw.trim(),k=t.toLowerCase();if(!t||seen.has(k))continue;seen.add(k);T.push({t,c})}
+const KEY='sysroll-v1',$=id=>document.getElementById(id);
+let S={cur:null,done:[],known:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rolling=false;
+const pool=()=>{const u=new Set([...S.done,...S.known]);return T.filter(x=>!u.has(x.t)&&!(S.cur&&x.t===S.cur.t))};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function size(t){const n=t.length;$('word').style.setProperty('--fs',n>50?'clamp(28px,4.6vw,54px)':n>42?'clamp(32px,5.2vw,60px)':n>26?'clamp(38px,6.5vw,76px)':'clamp(44px,8vw,92px)')}
+function setWord(t,idle,d){const w=$('word');w.textContent=t;w.classList.toggle('idle',!!idle);size(t);if(d&&!reduce){w.style.setProperty('--d',d+'ms');w.classList.remove('tick');void w.offsetWidth;w.classList.add('tick')}}
+function count(){const n=S.done.length+S.known.length;$('keys').textContent='Space to roll'+(n?' · '+S.done.length+' learned, '+S.known.length+' known of '+T.length:' · '+T.length+' topics')}
+function show(){
+  const c=S.cur;count();
+  if(!c){setWord(pool().length?'Press roll':'All done',true);$('know').disabled=$('learn').disabled=true;return}
+  setWord(c.t,false);
+  $('cat').textContent=c.c;
+  const st=START[c.c]||['A quick web search and the official docs','Can you explain it to a friend in five minutes?'];
+  const href='https://www.google.com/search?udm=14&q='+encodeURIComponent(c.t+' system design');
+  $('hint').innerHTML='';
+  const a=document.createElement('span');a.textContent='Start with '+st[0]+'. ';
+  const q=document.createElement('span');q.className='q';q.textContent=st[1]+' ';
+  const l=document.createElement('a');l.href=href;l.target='_blank';l.rel='noopener';l.textContent='Search the web';
+  $('hint').append(a,q,l);
+  const learned=S.done.includes(c.t),known=S.known.includes(c.t);
+  $('learn').textContent=learned?'Learned':'Mark learned';
+  $('learn').classList.toggle('on',learned);$('learn').disabled=learned||known;
+  $('know').textContent=known?'Marked as known':'I already know this';
+  $('know').classList.toggle('on',known);$('know').disabled=learned||known;
+}
+function roll(){
+  if(rolling)return;
+  const p=pool();
+  if(!p.length){S.cur=null;save();show();$('hint').textContent='You have been through every topic. Impressive.';return}
+  const final=rnd(p);
+  rolling=true;$('roll').disabled=true;
+  $('cat').style.opacity=0;$('hint').style.opacity=0;
+  const steps=reduce?0:22;let i=0;
+  const next=()=>{
+    if(i>=steps){S.cur={t:final.t,c:final.c};save();rolling=false;$('roll').disabled=false;show();if(!reduce)setWord(final.t,false,260);$('cat').style.opacity=1;$('hint').style.opacity=1;return}
+    const d=Math.round(45+ (i/steps)**2.2*230);
+    setWord(rnd(T).t,false,d);i++;setTimeout(next,d);
+  };
+  next();
+}
+$('roll').addEventListener('click',roll);
+$('learn').addEventListener('click',()=>{if(S.cur&&!S.done.includes(S.cur.t)){S.done.push(S.cur.t);save();show()}});
+$('know').addEventListener('click',()=>{if(S.cur&&!S.known.includes(S.cur.t)){S.known.push(S.cur.t);save();show()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('a')){e.preventDefault();roll()}});
+show();
+}
+</script>
+</body>
+</html>
